@@ -1,4 +1,4 @@
-# DApp Membership Gym (Bab 13)
+# DApp Membership Gym
 
 1. Deploy `GymMembership.sol` ke Sepolia lewat Remix + MetaMask (compiler 0.8.26).
 2. Salin ALAMAT KONTRAK (bukan alamat wallet) ke `config.js` (variabel GYM_ADDRESS).
