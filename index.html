@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DApp Membership Gym</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="app">
+    <header>
+      <p class="eyebrow">Praktikum Blockchain • Bab 13 • GymMembership</p>
+      <h1>Membership Gym DApp</h1>
+      <p>Daftar dan perpanjang membership gym dengan ETH pada jaringan Sepolia.</p>
+    </header>
+
+    <section class="panel">
+      <h2>1. Koneksi Dompet</h2>
+      <button id="connectBtn">Hubungkan MetaMask</button>
+      <p><strong>Akun:</strong> <span id="account">Belum terhubung</span></p>
+      <p><strong>Jaringan:</strong> <span id="network">-</span></p>
+      <p><strong>Peran:</strong> <span id="peran">-</span></p>
+    </section>
+
+    <section class="panel">
+      <h2>2. Informasi Gym</h2>
+      <button id="refreshBtn">Muat Ulang Data</button>
+      <dl>
+        <div><dt>Owner</dt><dd id="owner">-</dd></div>
+        <div><dt>Jumlah member</dt><dd id="jumlahMember">-</dd></div>
+        <div><dt>Saldo kontrak</dt><dd id="saldo">-</dd></div>
+      </dl>
+      <table>
+        <thead><tr><th>Paket</th><th>Harga</th><th>Durasi</th></tr></thead>
+        <tbody id="tabelPaket"><tr><td colspan="3">-</td></tr></tbody>
+      </table>
+    </section>
+
+    <section class="panel">
+      <h2>3. Cek Keanggotaan</h2>
+      <label for="alamatCek">Alamat yang dicek (kosong = akun saya)</label>
+      <input id="alamatCek" type="text" placeholder="0x..." class="wide" />
+      <button id="cekBtn">Cek Keanggotaan</button>
+      <dl>
+        <div><dt>Nama</dt><dd id="mNama">-</dd></div>
+        <div><dt>Paket</dt><dd id="mPaket">-</dd></div>
+        <div><dt>Status</dt><dd id="mAktif">-</dd></div>
+        <div><dt>Berlaku sampai</dt><dd id="mSampai">-</dd></div>
+        <div><dt>Sisa waktu</dt><dd id="mSisa">-</dd></div>
+      </dl>
+    </section>
+
+    <section class="panel">
+      <h2>4. Daftar / Perpanjang (Transaksi)</h2>
+      <form id="formMember">
+        <label for="inNama">Nama (hanya untuk pendaftaran)</label>
+        <input id="inNama" type="text" maxlength="40" class="wide" />
+        <label for="inPaket">Paket</label>
+        <select id="inPaket">
+          <option value="0">Harian</option>
+          <option value="1" selected>Bulanan</option>
+          <option value="2">Tahunan</option>
+        </select>
+        <label for="inEth">ETH yang dikirim (otomatis = harga paket, boleh diubah untuk uji)</label>
+        <input id="inEth" type="text" inputmode="decimal" />
+        <div class="row">
+          <button id="daftarBtn" type="submit" data-aksi="daftar">Daftar</button>
+          <button id="perpanjangBtn" type="submit" data-aksi="perpanjang">Perpanjang</button>
+        </div>
+      </form>
+      <p class="note">Kelebihan bayar dikembalikan otomatis oleh kontrak. Jumlah kurang dari harga akan ditolak (UangKurang).</p>
+    </section>
+
+    <section class="panel">
+      <h2>5. Panel Owner</h2>
+      <p class="note">Tombol selalu tampil agar penolakan non-owner (BukanOwner) bisa diuji. Pembatasan sebenarnya ada di kontrak, bukan di frontend.</p>
+      <form id="formHarga">
+        <label for="ownPaket">Paket</label>
+        <select id="ownPaket">
+          <option value="0">Harian</option>
+          <option value="1">Bulanan</option>
+          <option value="2">Tahunan</option>
+        </select>
+        <label for="ownHarga">Harga baru (ETH)</label>
+        <input id="ownHarga" type="text" inputmode="decimal" />
+        <label for="ownDurasi">Durasi baru (detik, opsional)</label>
+        <input id="ownDurasi" type="text" inputmode="numeric" />
+        <div class="row">
+          <button id="hargaBtn" type="button">Ubah Harga</button>
+          <button id="durasiBtn" type="button">Ubah Durasi</button>
+          <button id="tarikBtn" type="button">Tarik Dana</button>
+        </div>
+      </form>
+    </section>
+
+    <p id="status" class="status" role="status" aria-live="polite">Isi alamat kontrak pada config.js sebelum mencoba.</p>
+  </main>
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
